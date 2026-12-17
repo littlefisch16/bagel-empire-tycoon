@@ -1319,6 +1319,23 @@ export class World {
     if (fl === 6 || this.lastFloor === 6) this.batches[3].update()
     this.lastFloor = fl
     visibility[8] = !this.room && !(this.economy && near && this.floor === 0)
+    // Skip off-screen traffic, figures and production belts on lower-powered devices.
+    if (this.quality === 'Low') {
+      const visible = (p, margin) => {
+        const v = p
+          .clone()
+          .add(new T.Vector3(0, 1.3, 0))
+          .project(c)
+        return v.z < 1 && v.z > 0 && Math.abs(v.x) < 1 + margin && Math.abs(v.y) < 1 + margin
+      }
+      for (const [car] of this.cars) car.visible = visible(car.position, 0.75)
+      for (const g of this.guests) g.model.root.visible = visible(g.model.root.position, 0.44)
+      for (const [a] of this.hands) a.root.visible = visible(a.root.position, 0.44)
+    } else {
+      for (const [car] of this.cars) car.visible = true
+      for (const g of this.guests) g.model.root.visible = true
+      for (const [a] of this.hands) a.root.visible = true
+    }
     this.batches[1].update()
     this.batches.forEach((x, j) => x.show(visibility[j]))
     for (let mesh of this.signs) {

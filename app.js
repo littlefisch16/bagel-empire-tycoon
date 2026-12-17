@@ -132,6 +132,7 @@ async function play() {
     title()
     close()
     last = performance.now()
+    frames = 0
     sample = last
     save()
     hud()
@@ -152,6 +153,8 @@ function stopKeys() {
   $('stick').firstChild.style.transform = ''
 }
 function close() {
+  sample = performance.now()
+  frames = 0
   panel = ''
   $('veil').hidden = true
   stopKeys()
@@ -343,6 +346,16 @@ function loop(t) {
     }
     let x = +!!(keys.KeyD || keys.ArrowRight) - +!!(keys.KeyA || keys.ArrowLeft) + joy[0],
       z = +!!(keys.KeyS || keys.ArrowDown) - +!!(keys.KeyW || keys.ArrowUp) + joy[1]
+    if (panel) {
+      // Keep service running under management panels without redrawing the world.
+      world.customers(Math.min(dt, 0.2), t * 0.001)
+      requestAnimationFrame(loop)
+      return
+    }
+    if (world.adjustResolution) {
+      world.resize()
+      world.adjustResolution = false
+    }
     world.frame(dt, t * 0.001, {
       mx: x,
       mz: z,
@@ -357,7 +370,7 @@ function loop(t) {
       if (quality === 'Auto' && fps < 23 && (world.quality !== 'Low' || (fps < 10 && !world.economy))) {
         world.economy = fps < 10
         world.quality = 'Low'
-        world.resize()
+        world.adjustResolution = true
       }
     }
   }
@@ -660,7 +673,7 @@ function live() {
     html(
       'numbers',
       `<h4>All stores · Day ${G.day(s)}</h4><div class="grid">${data.map(([label, v]) => card('<small>' + label + '</small><b>' + v + '</b>')).join('')}</div>${card(`<h4>Sales per second</h4><small>Last 90 seconds · Peak ${short(Math.max(0, ...s.history))}</small><svg class="chart" viewBox="0 0 540 104" preserveAspectRatio="none"><polyline points="0,99 ${pts}" fill="none" stroke-width="4" stroke="#008667"/></svg>`)}
-  ${line('Lifetime sales', cash(sell))}${line('Operating expenses', cash(cost + wages))}${line('Employee salaries', cash(wages))}${line('Coupon revenue', cash(sum(s, 'coupons')))}${line('Discounts', cash(sum(s, 'discount')))}${line('Customers lost', sum(s, 'lost'))}<h3>${cities[s.at]} inventory</h3>${line('Ready to serve', b.stock + ' / ' + G.cap(b, s.at))}${line('Production', G.production(s, b, s.at).toFixed(2) + '/s')}${line('Typical order', G.size(s, b, s.at) + ' bagels')}${line('Waiting', world.queue().length)}<h3>Sales by location</h3>${s.stores.map((x, j) => line(cities[j], cash(x.revenue))).join('')}`,
+  ${line('Lifetime sales', cash(sell))}${line('Operating expenses', cash(cost + wages))}${line('Employee salaries', cash(wages))}${line('Coupon revenue', cash(sum(s, 'coupons')))}${line('Discounts', cash(sum(s, 'discount')))}${line('Customers lost', sum(s, 'lost'))}<h3>${cities[s.at]} inventory</h3>${line('Ready to serve', b.stock + ' / ' + G.cap(b, s.at))}${line('Production', G.production(s, b, s.at).toFixed(2) + '/s')}${line('Typical order', G.size(s, b, s.at) + (G.size(s, b, s.at) === 1 ? ' bagel' : ' bagels'))}${line('Waiting', world.queue().length)}<h3>Sales by location</h3>${s.stores.map((x, j) => line(cities[j], cash(x.revenue))).join('')}`,
     )
   }
   if (panel === 'reviews' && !$('feedback').querySelector('details[open]'))

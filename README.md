@@ -1,5 +1,7 @@
 # Bagel Empire Tycoon
 
+[Play Bagel Empire Tycoon](https://bagel-empire-tycoon.saleslink-9894.chatgpt.site)
+
 Bake your first dozen near State Street in Madison, open a New Jersey deli, then run a three-story flagship in New York City.
 
 ## First shift
