@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <title>Bagel Empire Tycoon • Build your own 3D deli</title>
+    <meta
+      name="description"
+      content="Play Bagel Empire Tycoon for free. Bake bagels, serve customers, hire staff and open delis in Madison, New Jersey and New York City in a 3D browser game."
+    />
+    <link rel="icon" href="bagel.svg" />
+    <link rel="preload" href="lilita.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="bakery.webp" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="3D bagel shop"></canvas>
+    <div id="hud" hidden>
+      <div id="labels"></div>
+      <div class="hudleft">
+        <button id="balance" data-a="stats"></button> <button id="mission" data-a="goal"></button>
+      </div>
+      <button id="city" data-a="map"></button>
+      <button id="event" hidden data-a="event"></button>
+      <nav id="nav"></nav>
+      <button id="interact" class="chunk green" data-a="use"></button>
+      <div id="touch">
+        <div id="stick"><div></div></div>
+        <button class="round" data-a="jump" data-i="arrow-big-up" aria-label="Jump"></button>
+      </div>
+    </div>
+    <main id="title">
+      <div class="hero">
+        <h1 aria-label="Bagel Empire Tycoon">
+          <span class="bag" data-word="BAGEL">BAGEL</span>
+          <span class="emp" data-word="EMPIRE">EMPIRE</span>
+          <span class="ribbon"><i>★</i> TYCOON <i>★</i></span>
+        </h1>
+        <div class="mainbuttons">
+          <button id="play" class="green chunk" data-a="play" disabled><span>Loading…</span></button>
+          <button class="chunk ivory help" data-a="help"><span data-i="book-open"></span> How to play</button>
+        </div>
+      </div>
+    </main>
+    <aside id="tools">
+      <button
+        class="round"
+        id="trophy"
+        data-a="badges"
+        data-i="trophy"
+        aria-label="Achievements"
+        hidden
+      ></button>
+      <button class="round" id="mute" data-a="mute" data-i="volume-2" aria-label="Mute"></button>
+      <button class="round" data-a="settings" data-i="settings" aria-label="Settings"></button>
+    </aside>
+    <div id="veil" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="heading">
+        <header>
+          <h2 id="heading"></h2>
+          <button class="round" data-a="close" data-i="x" aria-label="Close"></button>
+        </header>
+        <div id="tabs"></div>
+        <div id="content"></div>
+      </section>
+    </div>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <input type="file" id="import" accept=".json,application/json" hidden />
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
