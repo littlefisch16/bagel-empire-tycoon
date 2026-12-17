@@ -99,7 +99,7 @@ const nav = [
 html('nav', nav.map(([id, label, ic]) => `<button data-a="${id}">${icon(ic)}${label}</button>`).join(''))
 document.querySelectorAll('[data-i]').forEach((el) => (el.innerHTML = icon(el.dataset.i)))
 settings()
-const loadWorld = import('./world.js')
+const loadWorld = import('./world.js?v=1.1')
 Promise.all([document.fonts.load('20px Lilita'), loadWorld])
   .then(() => {
     loaded = true
